@@ -1,0 +1,272 @@
+:root {
+    --bg-color: #0b0f19;
+    --glass-bg: rgba(20, 25, 40, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --neon-purple: #8b5cf6;
+    --neon-blue: #3b82f6;
+    --text-color: #f8fafc;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: var(--bg-color);
+    background-image: radial-gradient(circle at top right, #1e1b4b, #0b0f19);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.glass-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.15);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.neon-text {
+    color: #fff;
+    text-shadow: 0 0 10px var(--neon-purple), 0 0 20px var(--neon-blue);
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    max-width: 300px;
+    padding: 12px 20px;
+    margin: 20px 0;
+    border-radius: 12px;
+    border: 1px solid var(--neon-purple);
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    font-size: 1.1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+}
+
+button {
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--neon-blue);
+    margin-top: 20px;
+}
+
+.header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.timer {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ef4444;
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    
+    /* Ekranda qotirib qo'yish (Floating effekt) */
+    position: fixed;
+   top: 25px;
+    z-index: 999;
+    
+    /* Premium Glassmorphism va Neon uslubi */
+    background: rgba(11, 15, 25, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--neon-blue);
+    padding: 10px 25px;
+    border-radius: 50px;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    transition: 0.3s ease-in-out;
+}
+
+/* Taymer vaqt kam qolganda miltillashi uchun (ixtiyoriy effekt) */
+.timer.danger {
+    color: #ff1f1f;
+    border-color: #ff1f1f;
+    box-shadow: 0 0 20px rgba(255, 31, 31, 0.6);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* ===== TELEFON EKRANLARI UCHUN (Taymer markazda turadi) ===== */
+@media (max-width: 600px) {
+    .timer {
+    top: 15px;
+        right: 50%;
+        transform: translateX(50%);
+        font-size: 1.5rem;
+        width: max-content;
+        padding: 8px 20px;
+    }
+    
+    .timer.danger {
+        transform: translateX(50%) scale(1);
+        animation: pulseMobile 1s infinite;
+    }
+
+    @keyframes pulseMobile {
+        0% { transform: translateX(50%) scale(1); }
+        50% { transform: translateX(50%) scale(1.05); }
+        100% { transform: translateX(50%) scale(1); }
+    }
+}
+
+/* Yodlash va Test Gridlari */
+
+.chain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.chain-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    width: 100%;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--neon-blue);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.chain-item span {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.test-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.test-input {
+    width: 100%;
+    margin: 0;
+    padding: 12px;
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+/* ===== TELEFON EKRANLARI UCHUN (Aniq 2 qatorlik dizayn) ===== */
+@media (max-width: 600px) {
+    .chain-grid, .test-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 ta ustun qiladi */
+        gap: 10px; /* Telefon ekranida oraliq joyni biroz qisqartiramiz */
+    }
+    
+    .chain-item {
+        padding: 10px;
+        font-size: 1.1rem; /* So'zlar telefon ekraniga sig'ishi uchun */
+    }
+    
+    .test-input {
+        padding: 10px;
+        font-size: 1rem;
+    }
+}
+
+.chain-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--neon-blue);
+    min-width: 120px;
+}
+
+.chain-item span {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    display: block;
+    margin-bottom: 5px;
+}
+
+
+
+
+.tg-status {
+    margin-top: 15px;
+    color: #10b981;
+}
+/* Tugmalarni yonma-yon va chiroyli joylashtirish */
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}

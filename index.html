@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zanjir Usuli - So'zlar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="timer" id="timerDisplay" style="display: none;">05:00</div>
+    <div class="glass-container">
+        <div id="screen-login" class="screen active">
+            <h1 class="neon-text">Zanjir Usuli</h1>
+            <p>Tasavvur qiling va obrazlarni bog'lang!</p>
+            <input type="text" id="userName" placeholder="Ismingizni kiriting..." autocomplete="off">
+            <button onclick="startGame()">Boshlash</button>
+        </div>
+
+     <div id="screen-memorize" class="screen">
+            <div class="header-info">
+                <h2>Ishtirokchi: <span id="displayName" class="neon-text"></span></h2>
+            </div>
+            <p>Quyidagi obrazlardan qiziqarli hikoya yarating:</p>
+            <div class="chain-grid" id="memorizeGrid"></div>
+            
+            <div class="action-buttons">
+                <button onclick="loadNextWords()" id="btnNextWords" style="background: var(--neon-purple);">+ Keyingi 20 ta</button>
+                <button onclick="startTest()" class="btn-secondary">Testga o'tish</button>
+            </div>
+        </div>
+        <div id="screen-result" class="screen">
+            <h1 class="neon-text">Natija</h1>
+            <h2 id="scoreDisplay"></h2>
+            <p id="tgStatus" class="tg-status">Natija botga yuborilmoqda...</p>
+            <button onclick="location.reload()">Qaytadan harakat qilish</button>
+        </div>
+
+
+
+
+        <div id="screen-test" class="screen">
+            <h2 class="neon-text">Test Vaqti!</h2>
+            <p>Obrazlarni o'z ketma-ketligida yozib chiqing:</p>
+            <div class="test-grid" id="testGrid"></div>
+            <button onclick="submitTest()">Javoblarni Yuborish</button>
+        </div>
+
+        <div id="screen-result" class="screen">
+            <h1 class="neon-text">Natija</h1>
+            <h2 id="scoreDisplay"></h2>
+            <p id="tgStatus" class="tg-status">Natija botga yuborilmoqda...</p>
+            <button onclick="location.reload()">Qaytadan harakat qilish</button>
+        </div>
+    </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
